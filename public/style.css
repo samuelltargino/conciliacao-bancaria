@@ -259,6 +259,17 @@ legend { padding: 0; margin-bottom: 12px; color: var(--ink); font-size: .9rem; }
 .choice input { accent-color: var(--violet); margin: 0; }
 .detail-action { margin-top: var(--space-2); }
 .primary.detail-action { width: 100%; }
+.group-help { margin: 12px 0 0; font-size: .82rem; color: var(--muted); line-height: 1.45; }
+.edit-entry { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--line); }
+.edit-entry summary { cursor: pointer; font-size: .84rem; font-weight: 650; color: var(--muted); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+.edit-entry summary::-webkit-details-marker { display: none; }
+.edit-entry summary::after { content: '+'; font-size: 1.05rem; font-weight: 600; color: var(--violet); }
+.edit-entry[open] summary { color: var(--ink); margin-bottom: 14px; }
+.edit-entry[open] summary::after { content: '−'; }
+.edit-form { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.edit-form label { display: grid; gap: 5px; font-size: .8rem; font-weight: 620; color: var(--muted); }
+.edit-form input { width: 100%; padding: 9px 11px; border: 1px solid #ded8e8; border-radius: 8px; background: #fbfaff; color: var(--ink); }
+.edit-form button { justify-self: start; margin-top: 4px; background: var(--light-violet); padding-inline: 14px; }
 .empty { color: var(--muted); font-size: .88rem; }
 .review-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-2); flex-wrap: wrap; margin-top: var(--space-2); }
 .review-footer p { color: var(--muted); font-size: .82rem; }
