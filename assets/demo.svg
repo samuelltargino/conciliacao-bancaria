@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Tela inicial da demonstração de conciliação bancária</title>
+  <desc id="descricao">Etapa de envio do extrato OFX, com opção de baixar arquivo fictício e continuar para os lançamentos.</desc>
+  <rect width="1280" height="720" fill="#f4f4f8"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#17172b">
+    <rect x="170" y="34" width="34" height="34" rx="8" fill="#3b2bb5"/>
+    <path d="M180 44v14M194 44v14M180 51h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <text x="216" y="58" font-size="19" font-weight="700">Conciliação bancária</text>
+    <circle cx="842" cy="51" r="14" fill="#3b2bb5"/>
+    <text x="842" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text>
+    <text x="864" y="57" font-size="15" font-weight="700" fill="#3b2bb5">Extrato</text>
+    <circle cx="962" cy="51" r="14" fill="#eceaf4"/>
+    <text x="962" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="#55536b">2</text>
+    <text x="984" y="57" font-size="15" font-weight="700" fill="#55536b">Lançamentos</text>
+    <line x1="170" y1="92" x2="1110" y2="92" stroke="#d9d7e5"/>
+    <rect x="170" y="118" width="940" height="72" rx="14" fill="#e9e7f2"/>
+    <rect x="178" y="126" width="456" height="56" rx="10" fill="#ffffff"/>
+    <text x="198" y="150" font-size="16" font-weight="700" fill="#3b2bb5">Extrato × Lançamentos</text>
+    <text x="198" y="172" font-size="14" fill="#55536b">OFX do banco com CSV de lançamentos</text>
+    <text x="662" y="150" font-size="16" font-weight="700">Transferência entre contas</text>
+    <text x="662" y="172" font-size="14" fill="#55536b">Dois extratos OFX, origem e destino</text>
+    <text x="170" y="282" font-size="58" font-weight="800" letter-spacing="-2">Enviar extrato</text>
+    <text x="170" y="322" font-size="19" fill="#44425c">Envie o extrato OFX para comparar com os lançamentos importados.</text>
+    <rect x="170" y="352" width="940" height="218" rx="14" fill="#ffffff" stroke="#8f8bb0" stroke-dasharray="5 5"/>
+    <rect x="606" y="404" width="68" height="68" rx="12" fill="#efedfb"/>
+    <path d="M626 426h28M626 438h28" stroke="#3b2bb5" stroke-width="2" stroke-linecap="round"/>
+    <text x="640" y="464" text-anchor="middle" font-size="15" font-weight="800" fill="#3b2bb5">OFX</text>
+    <text x="640" y="508" text-anchor="middle" font-size="19" font-weight="700">Escolher OFX</text>
+    <text x="640" y="536" text-anchor="middle" font-size="15" fill="#55536b">ou arraste aqui</text>
+    <rect x="170" y="592" width="252" height="48" rx="10" fill="#efedfb"/>
+    <text x="192" y="622" font-size="15" font-weight="700" fill="#3b2bb5">Baixar extrato fictício (OFX)</text>
+    <rect x="968" y="592" width="142" height="48" rx="10" fill="#e5e3ee"/>
+    <text x="1039" y="622" text-anchor="middle" font-size="15" font-weight="700" fill="#55536b">Continuar →</text>
+    <text x="640" y="686" text-anchor="middle" font-size="15" fill="#55536b">Os arquivos ficam no seu navegador. Nada é enviado para servidor.</text>
+  </g>
+</svg>
