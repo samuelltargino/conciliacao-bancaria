@@ -6,7 +6,7 @@ São dezenas de linhas parecidas, valores repetidos e datas deslocadas por um ou
 
 **Demonstração ao vivo:** [samuelltargino.github.io/conciliacao-bancaria](https://samuelltargino.github.io/conciliacao-bancaria/)
 
-![Tela inicial da demonstração, na etapa de envio do extrato OFX](assets/demo.svg)
+![Tela inicial da demonstração, na etapa de envio do extrato OFX](assets/demo.gif)
 
 ## Teste em um minuto, só com dados fictícios
 
