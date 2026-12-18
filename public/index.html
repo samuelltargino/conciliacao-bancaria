@@ -12,26 +12,62 @@
     <header class="topbar">
       <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4633a5"/><rect x="6" y="8" width="7" height="16" rx="2" fill="none" stroke="#fff" stroke-width="1.75"/><rect x="19" y="8" width="7" height="16" rx="2" fill="none" stroke="#fff" stroke-width="1.75"/><path d="M13 13.5h6M13 18.5h6" stroke="#c8bef8" stroke-width="1.75" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#fff"/></svg>Conciliação bancária</div>
       <nav aria-label="Etapas da conciliação">
-        <ol class="steps">
+        <ol id="standard-steps" class="steps">
           <li aria-current="step"><span>1</span> Extrato</li>
           <li><span>2</span> Lançamentos</li>
           <li><span>3</span> Revisão</li>
+        </ol>
+        <ol id="transfer-steps" class="steps" hidden>
+          <li aria-current="step"><span>1</span> Contas OFX</li>
+          <li><span>2</span> Pares sugeridos</li>
         </ol>
       </nav>
     </header>
   </div>
   <main class="shell">
+    <div class="mode-switch" role="tablist" aria-label="Tipo de conciliação">
+      <button id="mode-standard" type="button" role="tab" aria-selected="true" class="mode-tab is-active">
+        <strong>Extrato × Lançamentos</strong>
+        <span>OFX do banco com CSV contábil</span>
+      </button>
+      <button id="mode-transfer" type="button" role="tab" aria-selected="false" class="mode-tab">
+        <strong>Transferência entre contas</strong>
+        <span>Dois extratos OFX (origem e destino)</span>
+      </button>
+    </div>
     <section id="transfer-flow" class="transfer-flow flow" aria-labelledby="transfer-title" hidden>
-      <h1 id="transfer-title">Conciliar transferência entre contas</h1>
+      <h1 id="transfer-title" tabindex="-1">Conciliar transferência entre contas</h1>
       <p class="intro">Importe o OFX de cada conta. O sistema sugere saídas e entradas do mesmo valor, com até dois dias de diferença. Cada par precisa de confirmação manual.</p>
       <div class="transfer-uploads">
-        <label>Conta de origem (OFX)<input id="transfer-a" type="file" accept=".ofx"></label>
-        <label>Conta de destino (OFX)<input id="transfer-b" type="file" accept=".ofx"></label>
+        <div class="transfer-upload">
+          <p class="transfer-label">Conta de origem</p>
+          <input id="transfer-a" type="file" accept=".ofx" aria-label="Extrato OFX da conta de origem" hidden>
+          <button type="button" class="drop-zone drop-zone-compact" aria-describedby="transfer-a-name transfer-a-error">
+            <span class="file-icon" aria-hidden="true">OFX</span>
+            <span class="file-action">Escolher OFX</span>
+            <span id="transfer-a-name" class="file-name" role="status"></span>
+            <span class="file-hint">ou arraste aqui</span>
+          </button>
+          <p id="transfer-a-error" class="file-error" role="alert"></p>
+        </div>
+        <div class="transfer-upload">
+          <p class="transfer-label">Conta de destino</p>
+          <input id="transfer-b" type="file" accept=".ofx" aria-label="Extrato OFX da conta de destino" hidden>
+          <button type="button" class="drop-zone drop-zone-compact" aria-describedby="transfer-b-name transfer-b-error">
+            <span class="file-icon" aria-hidden="true">OFX</span>
+            <span class="file-action">Escolher OFX</span>
+            <span id="transfer-b-name" class="file-name" role="status"></span>
+            <span class="file-hint">ou arraste aqui</span>
+          </button>
+          <p id="transfer-b-error" class="file-error" role="alert"></p>
+        </div>
       </div>
-      <button id="find-transfers" class="primary" type="button">Encontrar transferências</button><p id="transfer-error" role="alert"></p>
+      <div class="actions">
+        <button id="find-transfers" class="primary" type="button" disabled>Encontrar transferências <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="transfer-error" class="file-error" role="alert"></p>
       <section id="transfer-results" hidden><h2>Pares para revisar</h2><p id="transfer-summary" role="status"></p><ul id="transfer-pairs" class="transactions"></ul></section>
     </section>
-    <button id="show-transfer-flow" class="text-button" type="button">Conciliar transferência entre contas</button>
     <form id="input" class="setup">
       <section id="ofx-step" class="upload flow" aria-labelledby="ofx-title">
         <h1 id="ofx-title" tabindex="-1">Enviar extrato</h1>

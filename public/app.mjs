@@ -4,7 +4,12 @@ const byId = id => document.getElementById(id);
 const form = byId('input');
 const compareButton = byId('compare');
 const nextButton = byId('next');
-const steps = [...document.querySelectorAll('.steps li')];
+const steps = [...document.querySelectorAll('#standard-steps li')];
+const transferSteps = [...document.querySelectorAll('#transfer-steps li')];
+const standardStepsNav = byId('standard-steps');
+const transferStepsNav = byId('transfer-steps');
+const modeStandardBtn = byId('mode-standard');
+const modeTransferBtn = byId('mode-transfer');
 const panels = [byId('ofx-step'), byId('csv-step'), byId('results')];
 const bankList = byId('bank');
 const reviewLayout = document.querySelector('.review-layout');
@@ -29,16 +34,74 @@ let reasons = new Map();
 let corrections = new Map();
 const STORAGE_KEY = 'conciliacao-bancaria-session-v1';
 let transferA=[], transferB=[]; const confirmedTransfers=new Map();
-const transferPanel=byId('transfer-flow');
-byId('show-transfer-flow').addEventListener('click',()=>{transferPanel.hidden=false;form.hidden=true;byId('results').hidden=true;transferPanel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});});
-byId('find-transfers').addEventListener('click',async()=>{
-  const error=byId('transfer-error');error.textContent='';
-  try { const [fa,fb]=[byId('transfer-a').files[0],byId('transfer-b').files[0]]; if(!fa||!fb)throw new Error('Escolha os extratos OFX das duas contas.');
-    for(const f of [fa,fb])if(f.size>LIMIT)throw new Error('Cada OFX pode ter até 20 MB.');
-    transferA=parseOfx(await fileText(fa));transferB=parseOfx(await fileText(fb));
-    if(transferA.length>5000||transferB.length>5000)throw new Error('Cada extrato pode ter até 5.000 registros.');
-    confirmedTransfers.clear(); renderTransfers();
-  } catch(e){error.textContent=e.message}
+const transferPanel = byId('transfer-flow');
+const findTransfersBtn = byId('find-transfers');
+const transferUploads = ['transfer-a', 'transfer-b'].map(id => {
+  const input = byId(id);
+  return {
+    format: 'ofx',
+    input,
+    zone: input.nextElementSibling,
+    name: byId(`${id}-name`),
+    error: byId(`${id}-error`),
+    file: null,
+  };
+});
+
+function setTransferStep(index) {
+  transferSteps.forEach((step, number) => {
+    if (index === number) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+    step.classList.toggle('passed', number < index);
+  });
+}
+
+function switchMode(mode) {
+  const isTransfer = mode === 'transfer';
+  modeStandardBtn.classList.toggle('is-active', !isTransfer);
+  modeStandardBtn.setAttribute('aria-selected', String(!isTransfer));
+  modeTransferBtn.classList.toggle('is-active', isTransfer);
+  modeTransferBtn.setAttribute('aria-selected', String(isTransfer));
+  standardStepsNav.hidden = isTransfer;
+  transferStepsNav.hidden = !isTransfer;
+  transferPanel.hidden = !isTransfer;
+  if (isTransfer) {
+    form.hidden = true;
+    byId('results').hidden = true;
+    byId('transfer-title').focus();
+  } else {
+    openStage(stage);
+  }
+}
+
+modeStandardBtn.addEventListener('click', () => switchMode('standard'));
+modeTransferBtn.addEventListener('click', () => switchMode('transfer'));
+
+function updateTransferControls() {
+  findTransfersBtn.disabled = busy || transferUploads.some(upload => !upload.file);
+  for (const { input, zone } of transferUploads) {
+    input.disabled = busy;
+    zone.disabled = busy;
+  }
+}
+
+for (const upload of transferUploads) {
+  bindDropZone(upload, () => updateTransferControls());
+}
+
+findTransfersBtn.addEventListener('click', async () => {
+  const error = byId('transfer-error');
+  error.textContent = '';
+  try {
+    const [fa, fb] = transferUploads.map(upload => upload.file);
+    if (!fa || !fb) throw new Error('Escolha os extratos OFX das duas contas.');
+    transferA = parseOfx(await fileText(fa));
+    transferB = parseOfx(await fileText(fb));
+    if (transferA.length > 5000 || transferB.length > 5000) throw new Error('Cada extrato pode ter até 5.000 registros.');
+    confirmedTransfers.clear();
+    renderTransfers();
+    setTransferStep(1);
+  } catch (e) { error.textContent = e.message; }
 });
 function renderTransfers(){
   const rows=suggestTransfers(transferA,transferB,confirmedTransfers);const list=byId('transfer-pairs');list.replaceChildren();
@@ -344,7 +407,7 @@ function updateControls() {
   }
 }
 
-function setUpload(upload, files) {
+function setUpload(upload, files, onUpdate = updateControls) {
   const { format, input, zone, name, error } = upload;
   const file = files[0];
   let message = '';
@@ -353,7 +416,7 @@ function setUpload(upload, files) {
   } else if (file && !file.name.toLowerCase().endsWith(`.${format}`)) {
     message = `Escolha um arquivo .${format}.`;
   } else if (file?.size > LIMIT) {
-    message = 'O arquivo deve ter até 2 MB.';
+    message = 'O arquivo deve ter até 20 MB.';
   } else if (file?.size === 0) {
     message = 'O arquivo está vazio.';
   }
@@ -368,13 +431,13 @@ function setUpload(upload, files) {
   zone.setAttribute('aria-invalid', String(Boolean(message)));
   zone.querySelector('.file-action').textContent =
     `${upload.file ? 'Trocar' : 'Escolher'} ${format.toUpperCase()}`;
-  updateControls();
+  onUpdate();
 }
 
-for (const upload of uploads) {
+function bindDropZone(upload, onUpdate = updateControls) {
   const { input, zone } = upload;
   zone.addEventListener('click', () => input.click());
-  input.addEventListener('change', () => setUpload(upload, input.files));
+  input.addEventListener('change', () => setUpload(upload, input.files, onUpdate));
   zone.addEventListener('dragover', event => {
     if (!event.dataTransfer.types.includes('Files')) return;
     event.preventDefault();
@@ -387,8 +450,12 @@ for (const upload of uploads) {
   zone.addEventListener('drop', event => {
     event.preventDefault();
     zone.classList.remove('is-dragging');
-    if (!busy && event.dataTransfer.files.length) setUpload(upload, event.dataTransfer.files);
+    if (!busy && event.dataTransfer.files.length) setUpload(upload, event.dataTransfer.files, onUpdate);
   });
+}
+
+for (const upload of uploads) {
+  bindDropZone(upload);
 }
 
 async function load(work) {

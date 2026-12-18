@@ -52,7 +52,7 @@ h3, legend { font-size: .78rem; font-weight: 640; color: var(--muted); }
 .steps [aria-current] span { background: var(--violet); color: white; }
 .steps .passed span { background: var(--light-violet); color: var(--violet); }
 .shell { width: min(calc(100% - 2 * var(--space-3)), 1080px); margin-inline: auto; }
-.setup { width: min(100%, 520px); }
+.setup { width: 100%; }
 .intro { margin: var(--space-2) 0 var(--space-3); color: var(--muted); }
 .drop-zone {
   width: 100%;
@@ -306,5 +306,11 @@ dialog::backdrop { background: rgb(32 32 53 / 42%); }
 @media(max-width:800px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.summary-grid{grid-template-columns:1fr}.export-actions{width:100%}.export-actions button{flex:1}}
 @media(prefers-reduced-motion:reduce){.summary-card{animation:none}}
-.transfer-flow{margin:18px 0;padding:clamp(18px,3vw,30px);border:1px solid #e5e0ef;border-radius:20px;background:#fff;animation:summary-in .3s ease both}.transfer-flow[hidden]{display:none}.transfer-uploads{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.transfer-uploads label{display:grid;gap:8px;padding:16px;border:1px dashed #b9adc9;border-radius:14px;color:#524760}.transfer-uploads input{max-width:100%}.transfer-pair{padding:15px;border:1px solid #ece8f2;border-radius:14px;margin:10px 0;animation:summary-in .25s ease both}.transfer-choice{display:flex;gap:10px;align-items:center;font-weight:700}.transfer-direction{display:block;margin:5px 0;color:#756c83;font-size:.82rem}.transfer-pair .entry{display:flex;justify-content:space-between;padding:8px}.transfer-pair>input{margin:8px;width:min(100% - 16px,450px);padding:10px;border:1px solid #ded8e8;border-radius:8px}.transfer-pair button{margin:8px}.validation-error,#transfer-error{color:#a12b41}.transfer-flow[hidden]+#show-transfer-flow{display:inline-flex}@media(max-width:650px){.transfer-uploads{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.transfer-flow,.transfer-pair{animation:none}}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:28px auto 0;padding:6px;background:#eceaf4;border-radius:14px}
+.mode-tab{display:grid;gap:2px;text-align:left;padding:10px 14px;border:0;border-radius:10px;background:transparent;color:var(--muted);transition:background 180ms,color 180ms,box-shadow 180ms}
+.mode-tab strong{font-size:.9rem;font-weight:660;color:inherit}
+.mode-tab span{font-size:.76rem;color:var(--muted)}
+.mode-tab:hover:not(.is-active){background:#ffffff80;color:var(--ink)}
+.mode-tab.is-active{background:var(--paper);color:var(--violet);box-shadow:0 2px 10px #20203510}
+.transfer-flow{margin:var(--space-6) auto 0;width:100%;animation:summary-in .3s ease both}.transfer-flow[hidden]{display:none}.transfer-uploads{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:var(--space-3) 0 0}.transfer-upload{min-width:0}.transfer-label{font-size:.82rem;font-weight:660;color:var(--ink);margin-bottom:8px}.drop-zone-compact{min-height:184px;padding:var(--space-2)}.transfer-pair{padding:15px;border:1px solid #ece8f2;border-radius:14px;margin:10px 0;animation:summary-in .25s ease both}.transfer-choice{display:flex;gap:10px;align-items:center;font-weight:700}.transfer-direction{display:block;margin:5px 0;color:#756c83;font-size:.82rem}.transfer-pair .entry{display:flex;justify-content:space-between;padding:8px}.transfer-pair>input{margin:8px;width:min(100% - 16px,450px);padding:10px;border:1px solid #ded8e8;border-radius:8px}.transfer-pair button{margin:8px}.validation-error,#transfer-error{color:#a12b41}@media(max-width:650px){.mode-switch,.transfer-uploads{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.transfer-flow,.transfer-pair{animation:none}}
 @media print { body{background:#fff!important}.topbar nav,.review-header button,.export-actions,#open-ledger,.resume-prompt{display:none!important}.shell{width:100%;max-width:none}.closing{box-shadow:none}.summary-card{break-inside:avoid}#transaction-detail{display:none!important}.transactions{overflow:visible!important} }
