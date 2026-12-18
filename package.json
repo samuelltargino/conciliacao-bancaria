@@ -1,0 +1,12 @@
+{
+  "name": "conciliacao-bancaria",
+  "version": "0.1.0",
+  "description": "Ferramenta local de conciliação bancária entre extratos OFX e lançamentos contábeis em CSV.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}

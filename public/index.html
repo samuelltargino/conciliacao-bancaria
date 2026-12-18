@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conciliação bancária</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4633a5"/><rect x="6" y="8" width="7" height="16" rx="2" fill="none" stroke="#fff" stroke-width="1.75"/><rect x="19" y="8" width="7" height="16" rx="2" fill="none" stroke="#fff" stroke-width="1.75"/><path d="M13 13.5h6M13 18.5h6" stroke="#c8bef8" stroke-width="1.75" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#fff"/></svg>Conciliação bancária</div>
+      <nav aria-label="Etapas da conciliação">
+        <ol class="steps">
+          <li aria-current="step"><span>1</span> Extrato</li>
+          <li><span>2</span> Lançamentos</li>
+          <li><span>3</span> Revisão</li>
+        </ol>
+      </nav>
+    </header>
+  </div>
+  <main class="shell">
+    <section id="transfer-flow" class="transfer-flow flow" aria-labelledby="transfer-title" hidden>
+      <h1 id="transfer-title">Conciliar transferência entre contas</h1>
+      <p class="intro">Importe o OFX de cada conta. O sistema sugere saídas e entradas do mesmo valor, com até dois dias de diferença. Cada par precisa de confirmação manual.</p>
+      <div class="transfer-uploads">
+        <label>Conta de origem (OFX)<input id="transfer-a" type="file" accept=".ofx"></label>
+        <label>Conta de destino (OFX)<input id="transfer-b" type="file" accept=".ofx"></label>
+      </div>
+      <button id="find-transfers" class="primary" type="button">Encontrar transferências</button><p id="transfer-error" role="alert"></p>
+      <section id="transfer-results" hidden><h2>Pares para revisar</h2><p id="transfer-summary" role="status"></p><ul id="transfer-pairs" class="transactions"></ul></section>
+    </section>
+    <button id="show-transfer-flow" class="text-button" type="button">Conciliar transferência entre contas</button>
+    <form id="input" class="setup">
+      <section id="ofx-step" class="upload flow" aria-labelledby="ofx-title">
+        <h1 id="ofx-title" tabindex="-1">Enviar extrato</h1>
+        <p class="intro">Envie o extrato OFX do seu banco para compará-lo com os lançamentos contábeis.</p>
+        <input type="file" id="ofx" accept=".ofx" aria-label="Extrato bancário" hidden>
+        <button type="button" class="drop-zone" aria-describedby="ofx-name ofx-error">
+          <span class="file-icon" aria-hidden="true">OFX</span>
+          <span class="file-action">Escolher OFX</span>
+          <span id="ofx-name" class="file-name" role="status"></span>
+          <span class="file-hint">ou arraste aqui</span>
+        </button>
+        <p id="ofx-error" class="file-error" role="alert"></p>
+        <div class="actions">
+          <a href="/exemplo.ofx" download class="text-button">Baixar extrato fictício (OFX)</a>
+          <button type="button" id="next" class="primary" disabled>Continuar <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <section id="csv-step" class="upload flow" aria-labelledby="csv-title" hidden>
+        <h1 id="csv-title" tabindex="-1">Enviar lançamentos</h1>
+        <p class="intro">Use um CSV com data, descrição e valor.</p>
+        <input type="file" id="csv" accept=".csv" aria-label="Lançamentos" hidden>
+        <button type="button" class="drop-zone" aria-describedby="csv-name csv-error">
+          <span class="file-icon" aria-hidden="true">CSV</span>
+          <span class="file-action">Escolher CSV</span>
+          <span id="csv-name" class="file-name" role="status"></span>
+          <span class="file-hint">ou arraste aqui</span>
+        </button>
+        <p id="csv-error" class="file-error" role="alert"></p>
+        <a href="/exemplo.csv" download class="text-button sample-link">Baixar lançamentos fictícios (CSV)</a>
+        <div class="actions">
+          <button type="button" id="back" class="text-button"><span aria-hidden="true">←</span> Voltar</button>
+          <button type="submit" id="compare" class="primary" disabled>Comparar arquivos <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </form>
+    <section id="results" aria-labelledby="review-title" hidden>
+      <header class="review-header flow">
+        <div>
+          <h1 id="review-title" tabindex="-1">Revisão do extrato</h1>
+          <p id="context"></p>
+        </div>
+        <button type="button" id="restart" class="text-button">Nova comparação <span aria-hidden="true">↗</span></button>
+      </header>
+      <section class="closing" aria-label="Resumo da conciliação">
+        <div class="closing-heading"><div><p class="eyebrow">FECHAMENTO</p><h2>Como está a conferência?</h2></div><div class="export-actions"><button id="save-session" class="text-button">Salvar sessão</button><button id="save-csv" class="text-button">Exportar CSV</button><button id="save-pdf" class="primary">Exportar PDF</button></div></div>
+        <p id="closing-status" role="status" aria-live="polite"></p><div id="closing-summary" class="summary-grid"></div><p id="save-status" class="save-status" role="status"></p>
+      </section>
+      <div class="review-layout flow">
+        <section class="queue" aria-labelledby="bank-title">
+          <header class="panel-header">
+            <h2 id="bank-title">Transações</h2>
+            <p id="summary" role="status"></p>
+          </header>
+          <ul id="bank" class="transactions" role="list"></ul>
+        </section>
+        <section id="transaction-detail" aria-labelledby="detail-title" hidden>
+          <div class="detail-inner">
+            <div class="detail-header">
+              <p class="detail-source">Extrato bancário</p>
+              <h2 id="detail-title" tabindex="-1"></h2>
+              <div id="detail-meta"></div>
+            </div>
+            <div id="detail-body"></div>
+          </div>
+        </section>
+      </div>
+      <div class="review-footer">
+        <p>As sugestões usam o mesmo valor e sinal, com até dois dias de diferença entre as datas.</p>
+        <button type="button" id="open-ledger" class="text-button" aria-haspopup="dialog">
+          Ver lançamentos sem confirmação <span id="ledger-count"></span><span aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <dialog id="ledger-dialog" aria-labelledby="ledger-title">
+        <header class="panel-header">
+          <h2 id="ledger-title">Lançamentos sem confirmação</h2>
+          <form method="dialog"><button class="text-button" autofocus>Fechar</button></form>
+        </header>
+        <ul id="ledger" class="transactions"></ul>
+      </dialog>
+    </section>
+  </main>
+  <p class="resume-prompt" id="resume-prompt">Tem uma conciliação salva neste navegador? <button id="resume-session" class="text-button">Retomar sessão</button> <span id="resume-status" role="status"></span></p>
+</body>
+</html>
