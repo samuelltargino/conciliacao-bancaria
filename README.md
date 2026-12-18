@@ -1,8 +1,10 @@
 # <img src="public/logo.svg" alt="" width="28" height="28" valign="middle"> Conciliação bancária
 
-Aplicação web local para comparar extratos bancários (OFX) com lançamentos contábeis (CSV), revisar divergências manualmente e exportar o fechamento da conferência. Tudo roda no navegador e em um servidor Node.js sem dependências externas.
+Aplicação web para comparar extratos bancários (OFX) com lançamentos contábeis (CSV), revisar divergências manualmente e exportar o fechamento da conferência. Tudo roda direto no navegador, sem enviar arquivos para servidor nem depender de bibliotecas externas.
 
-## Como executar
+**Demonstração ao vivo:** [samuelltargino.github.io/conciliacao-bancaria](https://samuelltargino.github.io/conciliacao-bancaria/)
+
+## Como executar localmente
 
 ```sh
 npm start
