@@ -6,6 +6,7 @@ const files = new Map([
   ['/style.css', ['style.css', 'text/css']],
   ['/app.mjs', ['app.mjs', 'text/javascript']],
   ['/conciliacao.mjs', ['conciliacao.mjs', 'text/javascript']],
+  ['/logo.svg', ['logo.svg', 'image/svg+xml']],
   ['/exemplo.ofx', ['exemplo.ofx', 'text/plain']],
   ['/exemplo.csv', ['exemplo.csv', 'text/csv']],
 ]);
@@ -24,7 +25,7 @@ createServer(async (request, response) => {
     const body = await readFile(new URL(`./public/${name}`, import.meta.url));
     response.writeHead(200, {
       'Content-Type': `${type}; charset=utf-8`,
-      'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'",
+      'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'",
       'X-Content-Type-Options': 'nosniff',
     });
     response.end(request.method === 'HEAD' ? undefined : body);
