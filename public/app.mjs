@@ -407,6 +407,12 @@ function updateControls() {
   }
 }
 
+function formatBytes(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1).replace('.', ',')} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1).replace('.', ',')} MB`;
+}
+
 function setUpload(upload, files, onUpdate = updateControls) {
   const { format, input, zone, name, error } = upload;
   const file = files[0];
@@ -424,7 +430,7 @@ function setUpload(upload, files, onUpdate = updateControls) {
   upload.file = message ? null : file ?? null;
   upload.entries = null;
   input.value = '';
-  name.textContent = upload.file?.name ?? '';
+  name.textContent = upload.file ? `${upload.file.name} · ${formatBytes(upload.file.size)}` : '';
   error.textContent = message;
   zone.classList.toggle('has-file', Boolean(upload.file));
   zone.querySelector('.file-hint').hidden = Boolean(upload.file);

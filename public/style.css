@@ -69,8 +69,15 @@ h3, legend { font-size: .78rem; font-weight: 640; color: var(--muted); }
   transition: background 180ms, border-color 180ms;
 }
 .drop-zone:hover, .drop-zone.is-dragging { border-color: var(--violet); background: var(--light-violet); }
-.drop-zone.has-file { border-style: solid; border-color: #9e92dd; }
-.drop-zone[aria-invalid="true"] { border-color: #a12641; }
+.drop-zone.has-file {
+  border-style: solid;
+  border-width: 1.5px;
+  border-color: #2c8a56;
+  background: #f3fbf7;
+  box-shadow: 0 8px 22px #1f7a4c14;
+}
+.drop-zone.has-file:hover { border-color: #1f7a4c; background: #eaf7f0; }
+.drop-zone[aria-invalid="true"] { border-color: #a12641; background: #fdf5f7; }
 .file-icon {
   width: 56px;
   height: 64px;
@@ -85,10 +92,45 @@ h3, legend { font-size: .78rem; font-weight: 640; color: var(--muted); }
   font-weight: 760;
   letter-spacing: .08em;
   position: relative;
+  transition: background 180ms, color 180ms, transform 180ms;
 }
 .file-icon::before { content: ''; position: absolute; top: 16px; inset-inline: 16px; height: 8px; border-block: 1px solid currentColor; }
+.drop-zone.has-file .file-icon {
+  background: #1f7a4c;
+  color: #fff;
+  animation: file-ready 240ms cubic-bezier(.2,.9,.3,1.2) both;
+}
+.drop-zone.has-file .file-icon::after {
+  content: '✓';
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #1f7a4c;
+  border: 2px solid #1f7a4c;
+  font-size: .75rem;
+  font-weight: 800;
+}
 .file-action { font-weight: 680; }
+.drop-zone.has-file .file-action { font-size: .82rem; color: #1f7a4c; text-decoration: underline; text-underline-offset: .16em; order: 4; margin-top: 2px; }
 .file-hint, .file-name { color: var(--muted); font-size: .84rem; overflow-wrap: anywhere; min-width: 0; }
+.drop-zone.has-file .file-name {
+  background: #dff3e8;
+  color: #145333;
+  font-weight: 660;
+  padding: 5px 12px;
+  border-radius: 999px;
+  animation: file-ready 240ms ease both;
+}
+@keyframes file-ready { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .drop-zone.has-file .file-icon, .drop-zone.has-file .file-name { animation: none; }
+}
 .file-error { color: #a12641; font-size: .875rem; margin-top: var(--space-1); }
 .file-error:empty, .file-name:empty { display: none; }
 .actions { margin-top: var(--space-2); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1); }
